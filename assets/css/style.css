@@ -712,7 +712,7 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .abs-lang { display: grid; gap: 14px; }
 /* 두 언어 사이: 짧고 옅게 사라지는 선 (강연 사이 구분선과 헷갈리지 않게 일부러 다르게) */
 .abs-lang + .abs-lang { position: relative; }
-.abs-lang + .abs-lang::before { content: ''; position: absolute; left: 0; top: -18px; width: min(220px, 45%); height: 1px; background: linear-gradient(to right, rgba(27, 31, 42, 0.12), rgba(27, 31, 42, 0)); }
+.abs-lang + .abs-lang::before { content: ''; position: absolute; left: 0; top: -18px; width: min(520px, 75%); height: 1px; background: linear-gradient(to right, rgba(27, 31, 42, 0.12), rgba(27, 31, 42, 0)); }
 .acc-body .lt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .acc-body .lt-list li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 16px; }
 .acc-body .lt-list b { font-weight: 700; }
