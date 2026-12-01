@@ -142,6 +142,36 @@
   const whoLine = (t) =>
     `<span class="who"><b>${esc(t.ko)}</b>${t.en ? ` <span class="en">${esc(t.en)}</span>` : ''}${t.affil ? `<span class="aff">${esc(t.affil)}</span>` : ''}</span>`;
 
+  // 자료실 — 프로그램북(programBook), 발표 자료(talks[].slides, lightning[].slides), 포스터(posters)
+  // 강연 번호는 초록 페이지와 같게 첫날부터 이어서
+  function materials(y) {
+    const slides = [];
+    let base = 0;
+    y.days.forEach((d, di) => {
+      const off = base;
+      base += d.schedule.filter((s) => s.talk).length;
+      d.schedule.forEach((s) => {
+        if (s.talk) {
+          const t = d.talks[s.talk - 1];
+          if (t && t.slides) slides.push({ di, d, t, no: `Talk ${off + s.talk}`, id: `d${di + 1}-t${s.talk}` });
+        } else if (s.kind === 'lightning' && !slides.some((e) => e.id === `d${di + 1}-lt`)) { // 같은 날 라이트닝 토크 칸이 둘이어도 한 번만
+          (d.lightning || []).filter((l) => l.slides).forEach((l) =>
+            slides.push({ di, d, t: { ko: l.name, title: l.title, slides: l.slides }, no: 'LT', id: `d${di + 1}-lt` }));
+        }
+      });
+    });
+    return {
+      slides,
+      posters: (y.posters || []).filter((x) => x.file),
+    };
+  }
+  const hasMaterials = (y) => { const m = materials(y); return m.slides.length + m.posters.length > 0; };
+  // PDF 는 새 탭에서 (브라우저 기본 PDF 보기)
+  const fileBtn = (href, label = 'PDF') =>
+    `<a class="file-btn" href="${esc(href)}" target="_blank" rel="noopener">${icon.file}<span>${esc(label)}</span></a>`;
+  // 포스터 미리보기 그림: thumb 가 없으면 같은 이름의 .jpg (tools/thumbs.py 가 만듦)
+  const posterThumb = (p) => p.thumb || (/\.pdf$/i.test(p.file) && !/^https?:/i.test(p.file) ? p.file.replace(/\.pdf$/i, '.jpg') : '');
+
   function wordmark(year, cls = '') {
     const yr = year
       ? `<text x="249" y="36" text-anchor="end" fill="currentColor" stroke="none" font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="800" font-size="20" letter-spacing="-0.5">${year}</text>`
@@ -196,6 +226,8 @@
     subway: svg('<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/>'),
     bus: svg('<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M7 18v3M17 18v3"/>'),
     down: svg('<path d="M6 9l6 6 6-6"/>', 2.2),
+    book: svg('<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 21.5h14"/><path d="M9 7.5h7M9 11h5"/>', 1.8),
+    file: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', 1.8),
     right: svg('<path d="M9 6l6 6-6 6"/>', 2.2),
     left: svg('<path d="M15 6l-6 6 6 6"/>', 2.2),
     building: svg('<path d="M4 21V6l8-3 8 3v15M4 21h16M9 21v-5h6v5M8 9h.01M12 9h.01M16 9h.01M8 12.5h.01M12 12.5h.01M16 12.5h.01"/>'),
@@ -381,6 +413,8 @@
       ['home', '홈', 'Home'],
       ['schedule', '일정', 'Timetable'],
       ['abstract', '초록', 'Abstract'],
+      // 자료실은 자료가 하나라도 있거나, 아직 끝나지 않은 해(→ '학술회 후 공개' 안내)
+      ...(y.programBook || hasMaterials(y) || phase(y).key !== 'done' ? [['materials', '자료실', 'Materials']] : []),
       // 참가 신청은 아직 열리지 않았거나 진행 전인 해에만
       ...(phase(y).key === 'done' ? [] : [['registration', '참가 신청', 'Registration']]),
       ['venue', '장소 안내', 'Venue'],
@@ -395,7 +429,7 @@
     const app = document.getElementById('app');
     renderYearHeader(y, routes);
 
-    const views = { home: viewHome, schedule: viewSchedule, abstract: viewAbstract, registration: viewRegistration, venue: viewVenue, gallery: viewGallery };
+    const views = { home: viewHome, schedule: viewSchedule, abstract: viewAbstract, materials: viewMaterials, registration: viewRegistration, venue: viewVenue, gallery: viewGallery };
 
     // 사이트 맨 위 주소 (연도 페이지의 <base>)
     const root = new URL(document.baseURI);
@@ -491,6 +525,8 @@
             ${regOpen ? `<a class="btn btn-royal" href="${pageUrl(y.year, 'registration', (reg.blocks.find((b) => b.main) || {}).id || '')}">참가 신청하기 <span class="arrow">→</span></a>` : ''}
             <a class="btn ${regOpen ? 'btn-ghost' : 'btn-royal'}" href="${pageUrl(y.year, 'schedule')}">일정 보기</a>
             <a class="btn btn-ghost" href="${pageUrl(y.year, 'abstract')}">초록 보기</a>
+            ${y.programBook ? `<a class="btn btn-ghost" href="${esc(y.programBook)}" target="_blank" rel="noopener">프로그램북</a>` : ''}
+            ${hasMaterials(y) ? `<a class="btn btn-ghost" href="${pageUrl(y.year, 'materials')}">자료실</a>` : ''}
           </div>
           <dl class="yhero-meta">${meta}</dl>
         </div>
@@ -760,7 +796,7 @@
                     </span>
                     <span class="acc-chev">${icon.down}</span>
                   </summary>
-                  <div class="acc-body">${t.abstract ? abstractHtml(t.abstract) : '<div class="abstract"><p class="tba">초록 추후 공개</p></div>'}</div>
+                  <div class="acc-body">${t.abstract ? abstractHtml(t.abstract) : '<div class="abstract"><p class="tba">초록 추후 공개</p></div>'}${t.slides ? `<div class="acc-files">${fileBtn(t.slides, '발표 자료 PDF')}</div>` : ''}</div>
                 </details>`;
             }
             if (s.kind === 'lightning') {
@@ -774,7 +810,7 @@
                     <span class="acc-chev">${icon.down}</span>
                   </summary>
                   <div class="acc-body">
-                    <ul class="lt-list">${lt.map((l) => `<li><b>${esc(l.name)}</b><span>${esc(l.title)}</span></li>`).join('')}</ul>
+                    <ul class="lt-list">${lt.map((l) => `<li><b>${esc(l.name)}</b><span>${esc(l.title)}${l.slides ? ` ${fileBtn(l.slides)}` : ''}</span></li>`).join('')}</ul>
                   </div>
                 </details>`;
             }
@@ -794,6 +830,87 @@
       ${dayBar(y, cur)}
       ${days}
       <div class="section tight"></div>`;
+  }
+
+  /* 자료실 — 프로그램북(맨 위) · 발표 자료(프로그램 순서) · 포스터(미리보기 카드) */
+  function viewMaterials(y) {
+    const m = materials(y);
+    const sections = [];
+
+    if (m.slides.length) {
+      const days = y.days
+        .map((d, di) => {
+          const rows = m.slides.filter((e) => e.di === di);
+          if (!rows.length) return '';
+          return `<div class="mat-day">
+            <h3><span>DAY ${di + 1}</span>${esc(d.label)}</h3>
+            <ul class="mat-list">${rows.map((e) => `
+              <li class="mat-row">
+                <span class="mat-no">${e.no}</span>
+                <div class="mat-main">
+                  ${kindBadge(e.t)}
+                  <a class="mat-title" href="${pageUrl(y.year, 'abstract', e.id)}">${or(e.t.title)}</a>
+                  ${whoLine(e.t)}
+                </div>
+                ${fileBtn(e.t.slides)}
+              </li>`).join('')}
+            </ul>
+          </div>`;
+        })
+        .join('');
+      sections.push(['slides', '발표 자료', 'Slides', m.slides.length, days]);
+    }
+
+    if (m.posters.length) {
+      const cards = m.posters.map((p, i) => {
+        const th = posterThumb(p);
+        return `<a class="pst" href="${esc(p.file)}" target="_blank" rel="noopener">
+          <span class="pst-thumb">
+            <span class="pst-ph">${icon.file}<b>P${i + 1}</b></span>
+            ${th ? `<img src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          </span>
+          <span class="pst-no">P${i + 1}</span>
+          <b class="pst-title">${or(p.title)}</b>
+          <span class="pst-who"><b>${esc(p.ko)}</b>${p.affil ? `<span>${esc(p.affil)}</span>` : ''}</span>
+        </a>`;
+      }).join('');
+      sections.push(['posters', '포스터', 'Posters', m.posters.length, `<div class="pst-grid">${cards}</div>`]);
+    }
+
+    // 프로그램북: 파일이 있으면 PDF 버튼, 아직 없으면(개최 전 · 진행 중) '제작 중' 자리
+    const done = phase(y).key === 'done';
+    const book = y.programBook || !done ? `
+        <div class="pbook" id="program">
+          <span class="pbook-ico">${icon.book}</span>
+          <div class="pbook-text">
+            <span class="pbook-eyebrow">Program Book</span>
+            <b>MCUS ${y.year} 프로그램북</b>
+            <p>일정과 초록을 한 권에 모은 PDF입니다.</p>
+          </div>
+          ${y.programBook ? fileBtn(y.programBook, 'PDF 보기') : '<span class="pill muted">제작 중 · 추후 공개</span>'}
+        </div>` : '';
+    // 발표 자료 · 포스터가 아직 없을 때 안내 (끝난 해에는 띄우지 않음)
+    const later = !sections.length && !done ? `
+        <div class="mat-empty">
+          <b>발표 자료 · 포스터</b>
+          <p>${phase(y).key === 'live' ? '발표 자료와 포스터는 준비되는 대로 공개됩니다.' : '발표 자료와 포스터는 학술회 개최 직전에 공개될 예정입니다.'} 발표자의 동의를 받은 자료에 한해 공개합니다.</p>
+        </div>` : '';
+
+    const jump = sections.length > 1
+      ? `<nav class="mat-jump" aria-label="자료 종류">${sections.map(([id, ko, , n]) => `<a class="chip" href="${pageUrl(y.year, 'materials', id)}">${ko}<span class="count">${n}</span></a>`).join('')}</nav>`
+      : '';
+    return `
+      <section class="section mat"><div class="wrap">
+        ${book}
+        ${later}
+        ${jump}
+        ${sections.map(([id, ko, en, , html]) => `
+          <div class="mat-sec" id="${id}">
+            <div class="sec-title"><h2>${ko}</h2><span>${en}</span></div>
+            ${html}
+          </div>`).join('')}
+        ${sections.length ? '<p class="mat-foot">※ 자료는 발표자의 동의를 받아 공개하며, 저작권은 각 발표자에게 있습니다.</p>' : ''}
+      </div></section>`;
   }
 
   /* 참가 신청 */

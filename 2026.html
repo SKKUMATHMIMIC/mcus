@@ -11,7 +11,7 @@
       var h = decodeURIComponent(location.hash.slice(1)).split('/');
       var key = h[0], arg = h[1];
       if (/^d\d+-(t|lt)\d*$/.test(key || '')) { arg = key; key = 'abstract'; }
-      var routes = ['schedule', 'abstract', 'registration', 'venue', 'gallery'];
+      var routes = ['schedule', 'abstract', 'materials', 'registration', 'venue', 'gallery'];
       var path = routes.indexOf(key) >= 0 ? key + '/' : '';
       location.replace('2026/' + path + (arg ? '#' + arg : ''));
     })();

@@ -536,7 +536,7 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .tt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* 행사 종류별 색 — 모두 옅은 색, 기조강연만 남색 표시로 강조 */
-.tt-table, .tt-legend, .tt-mobile {
+.tt-table, .tt-legend, .tt-mobile, .pst-grid {
   --pl-bg: #e3e9fb; --pl-line: #b8c6ef; --pl-pill: #1f3a9e;
   --in-bg: #ffffff; --in-line: #dfe4ee; --in-pill-bg: #eef2fa; --in-pill: #3b4f9a;
   --po-bg: #f3effc; --po-line: #ddd3f4; --po-ink: #5b3fa8;
@@ -717,6 +717,96 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .acc-body .lt-list li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 16px; }
 .acc-body .lt-list b { font-weight: 700; }
 .acc-body .lt-list span { color: #343a48; }
+
+/* 초록 안의 발표 자료 버튼 */
+.acc-body .acc-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.acc-body .lt-list .file-btn { margin-left: 6px; vertical-align: 1px; padding: 2px 9px; font-size: 12.5px; }
+
+/* PDF 버튼 — 작고 단정하게 (자료실 · 초록 공통) */
+.file-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 6px 13px 6px 10px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  font-size: 13.5px; font-weight: 700; color: var(--royal); text-decoration: none; white-space: nowrap; line-height: 1.4;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.file-btn svg { width: 16px; height: 16px; }
+.file-btn:hover { border-color: var(--royal); background: rgba(16, 42, 140, 0.04); }
+
+/* ==========================================================
+   자료실 — 프로그램북 · 발표 자료 · 포스터
+   ========================================================== */
+
+.mat-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(32px, 5vw, 48px); }
+.mat-sec + .mat-sec { margin-top: clamp(56px, 8vw, 88px); }
+
+/* 발표 자료: 날짜별, 프로그램 순서 */
+.mat-day + .mat-day { margin-top: 36px; }
+.mat-day h3 { display: flex; align-items: baseline; gap: 10px; font-size: 17px; font-weight: 800; color: var(--ink); padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.mat-day h3 span { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--blue); }
+.mat-list { list-style: none; margin: 0; padding: 0; }
+.mat-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line); }
+.mat-no { align-self: start; padding-top: 3px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.mat-main { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.mat-main .badge { font-size: 11.5px; padding: 1px 8px; }
+.mat-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); text-decoration: none; }
+a.mat-title:hover { color: var(--royal); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mat-main .who b { font-size: 15px; }
+.mat-main .who .en { font-size: 13px; }
+.mat-main .who .aff { font-size: 13.5px; }
+
+/* 포스터: 세로 포스터 비율(A판, 1 : 1.414)의 미리보기 카드 — 색은 일정표의 포스터 세션과 같게 */
+.pst-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 22px; }
+.pst { display: grid; align-content: start; gap: 3px; text-decoration: none; color: var(--ink); }
+.pst-thumb {
+  position: relative; display: block; aspect-ratio: 1 / 1.414; margin-bottom: 12px; overflow: hidden;
+  border-radius: 6px; background: var(--po-bg); border: 1px solid var(--po-line);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.pst-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.pst-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--po-ink); opacity: 0.7; }
+.pst-ph svg { width: 34px; height: 34px; }
+.pst-ph b { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; }
+.pst:hover .pst-thumb { transform: translateY(-3px); border-color: var(--po-ink); box-shadow: 0 14px 28px -16px rgba(60, 30, 120, 0.45); }
+.pst-no { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--po-ink); }
+.pst-title { font-size: 15.5px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pst:hover .pst-title { color: var(--royal); }
+.pst-who { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; font-size: 13.5px; color: var(--ink-3); }
+.pst-who b { font-weight: 700; color: var(--ink-2); }
+
+.mat-foot { margin-top: clamp(40px, 6vw, 64px); font-size: 13.5px; color: var(--ink-3); }
+
+/* 프로그램북 — 자료실 맨 위, 개요 카드와 같은 하늘색 */
+.pbook { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 24px 28px; border-radius: var(--radius); background: var(--sky); }
+.pbook-ico { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--royal); }
+.pbook-ico svg { width: 28px; height: 28px; }
+.pbook-text { display: grid; gap: 2px; }
+.pbook-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.pbook-text b { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.pbook-text p { font-size: 14.5px; color: var(--ink-2); }
+.pbook .pill.muted { background: rgba(255, 255, 255, 0.7); }
+.pbook + .mat-empty, .pbook + .mat-jump, .pbook + .mat-sec { margin-top: clamp(40px, 6vw, 64px); }
+
+/* 발표 자료 · 포스터가 아직 없을 때 안내 */
+.mat-empty { display: grid; gap: 6px; padding: 22px 26px; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.mat-empty b { font-size: 16px; font-weight: 800; }
+.mat-empty p { font-size: 14.5px; color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .mat-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 16px 2px; }
+  .mat-no { grid-column: 1 / -1; padding: 0; }
+  .mat-title { font-size: 15.5px; }
+  .mat-row .file-btn { align-self: start; }
+  .pst-grid { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .pst-title { font-size: 14.5px; }
+  .pst-who { font-size: 12.5px; }
+  .pbook { grid-template-columns: 44px minmax(0, 1fr); gap: 14px 14px; padding: 20px; }
+  .pbook-ico { width: 44px; height: 44px; border-radius: 12px; }
+  .pbook-ico svg { width: 22px; height: 22px; }
+  .pbook-text b { font-size: 17px; }
+  .pbook > .file-btn, .pbook > .pill { grid-column: 1 / -1; justify-self: start; }
+  .mat-empty { padding: 18px 20px; }
+}
 
 /* ==========================================================
    참가 신청 · 장소 안내 · 갤러리

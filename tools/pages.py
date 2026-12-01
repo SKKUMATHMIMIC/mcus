@@ -17,8 +17,8 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / 'assets' / 'js' / 'data'
-ROUTES = ['schedule', 'abstract', 'registration', 'venue', 'gallery']
-LABELS = {'schedule': '일정', 'abstract': '초록', 'registration': '참가 신청', 'venue': '장소 안내', 'gallery': '갤러리'}
+ROUTES = ['schedule', 'abstract', 'materials', 'registration', 'venue', 'gallery']
+LABELS = {'schedule': '일정', 'abstract': '초록', 'materials': '자료실', 'registration': '참가 신청', 'venue': '장소 안내', 'gallery': '갤러리'}
 
 years = sorted(int(p.stem) for p in DATA.glob('[0-9][0-9][0-9][0-9].js'))
 ver = re.search(r'app\.js\?v=(\d+)', (ROOT / 'index.html').read_text()).group(1)

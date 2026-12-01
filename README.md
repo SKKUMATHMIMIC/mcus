@@ -12,8 +12,8 @@ Mathematics Conference for Undergraduate Students (MCUS) 통합 웹사이트입�
 | `/2026/` | MCUS 2026 |
 | `/2025/` | MCUS 2025 |
 
-연도 페이지 메뉴: **홈, 일정, 초록, 참가 신청, 장소 안내, 갤러리** (참가 신청은 개최 전인 해에만, 갤러리는 사진이 있을 때만 표시)
-주소는 `/2027/schedule/`, `/2027/abstract/`, `/2027/registration/`, `/2027/venue/`, `/2027/gallery/` 입니다.
+연도 페이지 메뉴: **홈, 일정, 초록, 자료실, 참가 신청, 장소 안내, 갤러리** (자료실은 자료가 있거나 개최 전 · 진행 중인 해에만, 참가 신청은 개최 전인 해에만, 갤러리는 사진이 있을 때만 표시)
+주소는 `/2027/schedule/`, `/2027/abstract/`, `/2027/materials/`, `/2027/registration/`, `/2027/venue/`, `/2027/gallery/` 입니다.
 
 - `2027/…/index.html` 파일들은 `tools/pages.py` 가 자동으로 만드는 껍데기입니다. 직접 고치지 마세요.
 - 예전 주소(`2027.html#schedule`, `2027.html#abstract/d1-t2`)로 들어와도 새 주소로 자동 이동합니다.
@@ -22,6 +22,8 @@ Mathematics Conference for Undergraduate Students (MCUS) 통합 웹사이트입�
 - **일정** — 타임테이블(모바일은 날짜 탭 + 목록). 강연마다 연사, 소속, 제목과 기조강연/초청강연 표시. `/2026/schedule/#d2` 로 Day 2를 바로 열 수 있습니다.
 - **초록** — 날짜 탭 + 시간 순서대로 강연이 나열되고, 누르면 초록이 펼쳐집니다.
   `/2025/abstract/#d1-t2` 처럼 링크하면 Day 1의 두 번째 강연이 펼쳐진 채로 열립니다.
+- **자료실** — 프로그램북(맨 위), 발표 자료(프로그램 순서, 제목을 누르면 초록으로), 포스터 세션 포스터(미리보기 카드). PDF는 새 탭에서 열립니다.
+  프로그램북이 아직 없으면 '제작 중 · 추후 공개', 발표 자료 · 포스터가 없으면 '학술회 직전 공개' 안내(학술회 기간에는 '준비되는 대로')가 보입니다. 학술회 중에 강연을 들으며 볼 수 있도록 전날쯤 올리는 것을 전제로 합니다. `/2027/materials/#program` 처럼 바로 연결할 수 있습니다 (`#program`, `#slides`, `#posters`).
 - **참가 신청** — `/2027/registration/#poster` 처럼 모집 글(`blocks` 의 `id`)로 바로 연결할 수 있습니다.
 
 ## 내용 수정하기
@@ -44,6 +46,12 @@ assets/js/data/
   휴식·식사는 `{ time, label, kind: 'break' }`, Lightning Talk은 `kind: 'lightning'`, 만찬은 `kind: 'social'`.
 - **참가 신청 열기**: `registration.open` 을 `true` 로, `formUrl` 에 구글 폼 주소를 넣으면 신청 버튼이 활성화됩니다.
 - **소개 페이지 문구**: `index.html` 에서 직접 수정합니다.
+- **자료실** (PDF는 `assets/files/<연도>/` 아래에. 예: `slides/`, `posters/`)
+  - 프로그램북: `programBook: 'assets/files/2027/mcus2027-program.pdf'` → 자료실 맨 위와 연도 홈의 '프로그램북' 버튼
+  - 발표 자료: 강연에 `slides: 'assets/files/2027/slides/d1-t1-kim.pdf'` 추가 → 자료실과 초록 페이지에 함께 표시
+  - 포스터: 연도 파일의 `posters` 에 `{ ko, affil, title, file }` 추가 → 적은 순서대로 P1, P2 …
+    PDF를 넣은 뒤 `python3 tools/thumbs.py` 를 실행하면 첫 페이지 미리보기(`.jpg`, 같은 이름)가 만들어집니다 (macOS).
+  - 파일 이름은 영문 · 숫자 · `-` 로 쓰는 것이 안전합니다 (한글 · 공백은 주소에서 깨질 수 있음).
 - **갤러리**: 사진을 `assets/img/` 에 넣고 `gallery` 배열에 `{ src, alt }` 로 추가합니다.
 - **개최 예정 / 행사 종료** 표시와 D-day는 `start`, `end` 날짜로 자동 계산됩니다.
 

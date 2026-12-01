@@ -337,5 +337,16 @@ MCUS.addYear({
     ['홍선우', 'Sunwoo Hong'],
   ],
 
+  // 자료실 (/2027/materials/) — PDF 파일은 assets/files/2027/ 아래에 넣습니다.
+  //   프로그램북: programBook 에 파일 경로 → 자료실 맨 위와 연도 홈 버튼에 표시 (비어 있으면 '제작 중 · 추후 공개')
+  //   발표 자료: 위 talks 의 각 강연에 slides: 'assets/files/2027/slides/파일.pdf' 를 추가
+  //             (라이트닝 토크는 lightning 의 각 항목에 slides)
+  //             → 자료실 '발표 자료'와 초록 페이지(펼친 초록 맨 아래)의 '발표 자료 PDF' 버튼에 함께 표시
+  //   포스터 세션: { ko: '발표자', affil: '소속', title: '포스터 제목', file: 'assets/files/2027/posters/p01-이름.pdf' }
+  //          미리보기 그림은 python3 tools/thumbs.py 로 만듭니다 (적은 순서대로 P1, P2 …)
+  //   PDF 대신 구글 드라이브 등 외부 링크(https://…)도 넣을 수 있습니다 (포스터 미리보기는 표시되지 않음).
+  programBook: '',
+  posters: [],
+
   gallery: [],
 });
