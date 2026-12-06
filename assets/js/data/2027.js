@@ -274,7 +274,8 @@ MCUS.addYear({
         {
           ko: '이호빈', en: 'Hobin Lee',
           affil: 'Seoul National University', kind: 'plenary',
-          field: 'Nonlinear Partial Differential Equations', // 비선형편미분방정식
+          field: 'Nonlinear PDEs, mathematical fluid dynamics, hyperbolic conservation laws, and AI for PDEs',
+          photo: 'assets/img/speakers/2027-hobin-lee.jpg',
           title: 'Time-asymptotic behavior towards viscous shocks for compressible Navier-Stokes equations',
           tags: ['analysis', 'physics'],
           abstract: 'We investigate the well-posedness of the compressible Navier–Stokes equations with two different constant states prescribed as far-field conditions. In particular, we consider how classical solutions behave as time tends to infinity. Their time-asymptotic behavior is related to the associated Riemann problem for the compressible Euler equations. There are several types of Riemann solutions. Among these, we focus on shock waves.',
@@ -303,9 +304,9 @@ MCUS.addYear({
         {
           ko: '이민혁', en: 'Minhyuk Lee',
           affil: 'Sungkyunkwan University', kind: 'invited',
-          title: 'Knots Through Matrices: The Burau Representation',
-          tags: ['topology', 'algebra'],
-          abstract: 'Braid Group은 여러 가닥의 끈이 서로 얽히는 방식을 대수적으로 표현한 군으로, 모든 매듭을 braid group 원소의 closure로 표현할 수 있어, 매듭이론에서 중요한 역할을 한다. Burau representation은 이러한 braid group의 원소를 Laurent Polynomial을 entry로 가지는 invertible matrix에 대응시키는 group representation이다.\n\n본 발표에서는 먼저 braid group의 정의와 기본적인 성질을 살펴보고, Burau representation을 구성하여 braid의 기하학적 구조가 어떻게 행렬 연산으로 표현되는지 알아본다. 이어서 Burau representation의 위상수학적 배경을 간략히 소개하고, 이를 이용해 매듭의 중요한 불변량인 Alexander polynomial을 얻는 과정을 살펴본다. 마지막으로 서로 다른 braid를 Burau representation으로 구별할 수 있는지에 관한 faithfulness 문제를 소개한다.',
+          title: 'Short Proofs of Triviality in the Andrews-Curtis Conjecture',
+          tags: ['algebra', 'applied'],
+          abstract: 'Even the trivial group, whose only element is the identity, can have a complicated presentation by generators and relations. The Andrews–Curtis conjecture asserts that every finite presentation of the trivial group with as many relations as generators can be reduced to one in which each generator is set equal to the identity. Each move inverts one defining word, multiplies relation by another, or conjugates relations by a word in the generators.\n\nWe studied how few moves suffice for two-generator presentations in the SAIR challenge. Several inputs shared the relation \\(yxy^{-1}=x^2\\), so repeated conjugation of \\(x\\) by \\(y\\) produced the powers \\(x^2,x^4,x^8,\\ldots\\). By connecting related inputs to a common intermediate presentation, we could reuse the rest of a proof.\n\nIn the stable variant, we introduced temporary generators to store and reuse these powers. We also used reinforcement learning with a cost per move to shorten known proofs and searched forward from the input and backward from the target to find shorter paths. We checked each resulting proof by replaying its moves.',
         },
       ],
       lightning: [],
