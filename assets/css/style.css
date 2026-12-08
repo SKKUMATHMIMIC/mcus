@@ -710,6 +710,8 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .lt-static > .acc-row .acc-time { padding-top: 0; }
 .lt-static > .acc-body { padding-bottom: 22px; }
 /* 포스터 세션: 1부 · 2부를 한 칸으로 묶고, 발표자 · 제목을 가나다순으로 */
+.pst-static > summary { align-items: center; }
+.pst-static > summary .acc-time, .pst-static > summary .acc-chev { padding-top: 0; }
 .pst-static[open] > summary { padding-bottom: 8px; }
 .pst-static > .acc-body { padding-top: 6px; padding-bottom: 26px; }
 
