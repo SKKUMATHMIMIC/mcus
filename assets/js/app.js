@@ -777,7 +777,32 @@
         const off = base;
         base += d.schedule.filter((s) => s.talk).length;
         const rows = d.schedule
-          .map((s) => {
+          .map((s, si, all) => {
+            // 포스터 세션: 1부 · 2부로 나뉘어도 발표자는 같으므로, 이어진 포스터 칸을 하나로 묶어 발표자를 가나다순으로
+            // (팀은 ko 에 쉼표로 나열 → 팀 안에서도 가나다순, 팀 전체는 첫 이름 기준)
+            if (s.kind === 'poster' && (y.posters || []).length) {
+              if (si > 0 && all[si - 1].kind === 'poster') return '';
+              const run = [];
+              for (let k = si; k < all.length && all[k].kind === 'poster'; k++) run.push(all[k]);
+              const ko = (a, b) => a.localeCompare(b, 'ko');
+              const people = y.posters
+                .map((p) => String(p.ko || '').split(/\s*,\s*/).filter(Boolean).sort(ko))
+                .filter((n) => n.length)
+                .sort((a, b) => ko(a[0], b[0]));
+              return `
+                <div class="acc-item lt-static pst-static" id="d${di + 1}-poster">
+                  <div class="acc-row">
+                    <span class="acc-time">${run.map((r) => `<span>${esc(r.time)}</span>`).join('')}</span>
+                    <span class="acc-head"><span class="no">Poster Session</span></span>
+                    <span></span>
+                  </div>
+                  <div class="acc-body">
+                    <ul class="pst-names">${people.map((n) => n.length > 1
+                      ? `<li class="team">${n.map(esc).join(' · ')}<small>팀</small></li>`
+                      : `<li>${esc(n[0])}</li>`).join('')}</ul>
+                  </div>
+                </div>`;
+            }
             if (s.talk) {
               const t = d.talks[s.talk - 1] || {};
               const id = `d${di + 1}-t${s.talk}`;
