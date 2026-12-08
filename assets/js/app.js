@@ -785,6 +785,8 @@
               const run = [];
               for (let k = si; k < all.length && all[k].kind === 'poster'; k++) run.push(all[k]);
               const ko = (a, b) => a.localeCompare(b, 'ko');
+              // 1부 시작 ~ 마지막 부 끝 (예: '15:40 – 16:20' + '16:30 – 17:10' → '15:40 – 17:10')
+              const span = `${run[0].time.split('–')[0].trim()} – ${run[run.length - 1].time.split('–').pop().trim()}`;
               const list = y.posters
                 .map((p) => ({ names: String(p.ko || '').split(/\s*,\s*/).filter(Boolean).sort(ko), title: p.title }))
                 .filter((p) => p.names.length)
@@ -792,15 +794,12 @@
               return `
                 <details class="acc-item pst-static" id="d${di + 1}-poster">
                   <summary>
-                    <span class="acc-time">${run.map((r) => `<span>${esc(r.time)}</span>`).join('')}</span>
-                    <span class="acc-head">
-                      <span class="no">Poster Session</span>
-                      ${s.note ? `<span class="pst-where">${esc(s.note)}</span>` : ''}
-                    </span>
+                    <span class="acc-time">${esc(span)}</span>
+                    <span class="acc-head"><span class="no">Poster Session</span></span>
                     <span class="acc-chev">${icon.down}</span>
                   </summary>
                   <div class="acc-body">
-                    <ul class="pst-list">${list.map((p) => `<li><b>${p.names.map(esc).join(' · ')}</b><span>${or(p.title)}</span></li>`).join('')}</ul>
+                    <ul class="lt-list">${list.map((p) => `<li><b>${p.names.map(esc).join(' · ')}</b><span>${or(p.title)}</span></li>`).join('')}</ul>
                   </div>
                 </details>`;
             }
