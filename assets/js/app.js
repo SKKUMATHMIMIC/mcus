@@ -801,18 +801,19 @@
             }
             if (s.kind === 'lightning') {
               const lt = d.lightning || [];
-              if (!lt.length) return `<div class="acc-row tbd" id="d${di + 1}-lt"><span class="acc-time">${esc(s.time)}</span><span class="acc-head"><span class="no">라이트닝 토크</span><b>연사 추후 공개</b></span><span></span></div>`;
+              if (!lt.length) return `<div class="acc-row tbd" id="d${di + 1}-lt"><span class="acc-time">${esc(s.time)}</span><span class="acc-head"><span class="no">Lightning Talk</span><b>연사 추후 공개</b></span><span></span></div>`;
+              // 라이트닝 토크는 접지 않고 연사 · 제목 목록을 항상 펼쳐 둠
               return `
-                <details class="acc-item" id="d${di + 1}-lt">
-                  <summary>
+                <div class="acc-item lt-static" id="d${di + 1}-lt">
+                  <div class="acc-row">
                     <span class="acc-time">${esc(s.time)}</span>
-                    <span class="acc-head"><span class="no">라이트닝 토크</span><span class="t">${lt.map((l) => esc(l.name)).join(', ')}</span></span>
-                    <span class="acc-chev">${icon.down}</span>
-                  </summary>
+                    <span class="acc-head"><span class="no">Lightning Talk</span></span>
+                    <span></span>
+                  </div>
                   <div class="acc-body">
                     <ul class="lt-list">${lt.map((l) => `<li><b>${esc(l.name)}</b><span>${esc(l.title)}${l.slides ? ` ${fileBtn(l.slides)}` : ''}</span></li>`).join('')}</ul>
                   </div>
-                </details>`;
+                </div>`;
             }
             return `<div class="acc-row break"><span class="acc-time">${esc(s.time)}</span><span class="acc-head">${esc(s.label)}</span><span></span></div>`;
           })

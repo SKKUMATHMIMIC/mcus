@@ -705,6 +705,10 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .acc-row.break .acc-time, .acc-row.break .acc-head { padding-top: 0; line-height: 1.4; }
 .acc-row.tbd { border-bottom: 1px solid var(--line-strong); }
 .acc-row.tbd b { color: var(--ink-3); font-weight: 700; }
+/* 라이트닝 토크: 접히지 않는 칸 — [시간 · 라이트닝 토크] 줄 아래에 연사 · 제목 목록 */
+.lt-static > .acc-row { align-items: center; padding-bottom: 10px; }
+.lt-static > .acc-row .acc-time { padding-top: 0; }
+.lt-static > .acc-body { padding-bottom: 22px; }
 
 .acc-body .abstract { margin-top: 6px; padding-top: 18px; border-top: 1px dashed var(--line-strong); font-size: 16.5px; line-height: 1.85; color: #343a48; display: grid; gap: 14px; }
 /* 영어 · 한글 초록: 언어별 덩어리 사이를 넓게 띄우고 덩어리로 구분 */
@@ -1200,9 +1204,10 @@ a.mat-title:hover { color: var(--royal); text-decoration: underline; text-underl
   .day-head .chair { font-size: 14px; }
   .acc { margin-top: 4px; }
   /* 강연 한 칸: [시간 · TALK n · 배지 · ⌄] / 제목 / 연사 */
-  .acc-item > summary, .acc-row.tbd { grid-template-columns: auto minmax(0, 1fr) 22px; align-items: center; gap: 6px 10px; padding: 16px 2px; }
-  .acc-item > summary .acc-head, .acc-row.tbd .acc-head { display: contents; }
-  .acc-item > summary .acc-time, .acc-row.tbd .acc-time { grid-column: auto; grid-row: 1; }
+  .acc-item > summary, .acc-row.tbd, .lt-static > .acc-row { grid-template-columns: auto minmax(0, 1fr) 22px; align-items: center; gap: 6px 10px; padding: 16px 2px; }
+  .lt-static > .acc-row { padding-bottom: 8px; }
+  .acc-item > summary .acc-head, .acc-row.tbd .acc-head, .lt-static > .acc-row .acc-head { display: contents; }
+  .acc-item > summary .acc-time, .acc-row.tbd .acc-time, .lt-static > .acc-row .acc-time { grid-column: auto; grid-row: 1; }
   .acc-head .no { grid-row: 1; font-size: 11.5px; gap: 6px; }
   .acc-chev { grid-column: 3; grid-row: 1; padding: 0; }
   .acc-head .t, .acc-row.tbd .acc-head > b, .acc-item .who { grid-column: 1 / -1; }
