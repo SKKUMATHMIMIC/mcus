@@ -785,10 +785,10 @@
               const run = [];
               for (let k = si; k < all.length && all[k].kind === 'poster'; k++) run.push(all[k]);
               const ko = (a, b) => a.localeCompare(b, 'ko');
-              const people = y.posters
-                .map((p) => String(p.ko || '').split(/\s*,\s*/).filter(Boolean).sort(ko))
-                .filter((n) => n.length)
-                .sort((a, b) => ko(a[0], b[0]));
+              const list = y.posters
+                .map((p) => ({ names: String(p.ko || '').split(/\s*,\s*/).filter(Boolean).sort(ko), title: p.title }))
+                .filter((p) => p.names.length)
+                .sort((a, b) => ko(a.names[0], b.names[0]));
               return `
                 <div class="acc-item lt-static pst-static" id="d${di + 1}-poster">
                   <div class="acc-row">
@@ -797,9 +797,7 @@
                     <span></span>
                   </div>
                   <div class="acc-body">
-                    <ul class="pst-names">${people.map((n) => n.length > 1
-                      ? `<li class="team">${n.map(esc).join(' · ')}<small>팀</small></li>`
-                      : `<li>${esc(n[0])}</li>`).join('')}</ul>
+                    <ul class="pst-list">${list.map((p) => `<li><b>${p.names.map(esc).join(' · ')}</b><span>${or(p.title)}</span></li>`).join('')}</ul>
                   </div>
                 </div>`;
             }
