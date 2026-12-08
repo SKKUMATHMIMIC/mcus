@@ -239,7 +239,12 @@ MCUS.addYear({
           abstract: 'In this presentation, we examine the Brouwer Fixed Point Theorem and the Kakutani Fixed Point Theorem in topology and explore their applications to General Equilibrium Theory in economics. In particular, we focus on how these fixed point theorems are used to establish the existence of an equilibrium price vector at which supply equals demand in all markets.\n\n본 발표에서는 위상수학의 브라워 고정점 정리(Brouwer Fixed Point Theorem)와 카쿠타니 고정점 정리(Kakutani Fixed Point Theorem)를 살펴보고, 이를 경제학의 일반균형이론(General Equilibrium Theory)에 적용하는 과정을 다룬다. 특히 경제 내 모든 시장에서 수요와 공급이 일치하는 균형가격의 존재성을 증명하는 과정에서 두 고정점 정리가 어떠한 역할을 하는지 살펴본다.',
         },
       ],
-      lightning: [],
+      lightning: [
+        { name: '장주영', title: '' },
+        { name: '배규리', title: '' },
+        { name: '김하경', title: '' },
+        { name: '조연니', title: '' },
+      ],
     },
     {
       date: '2027-01-16',

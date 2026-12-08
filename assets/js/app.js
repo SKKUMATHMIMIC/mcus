@@ -811,7 +811,7 @@
                     <span></span>
                   </div>
                   <div class="acc-body">
-                    <ul class="lt-list">${lt.map((l) => `<li><b>${esc(l.name)}</b><span>${esc(l.title)}${l.slides ? ` ${fileBtn(l.slides)}` : ''}</span></li>`).join('')}</ul>
+                    <ul class="lt-list">${lt.map((l) => `<li><b>${esc(l.name)}</b><span>${or(l.title)}${l.slides ? ` ${fileBtn(l.slides)}` : ''}</span></li>`).join('')}</ul>
                   </div>
                 </div>`;
             }
