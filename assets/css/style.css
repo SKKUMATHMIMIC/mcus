@@ -711,6 +711,9 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .lt-static > .acc-body { padding-bottom: 22px; }
 /* 포스터 세션: 1부 · 2부 시간을 위아래로, 발표자 이름은 가나다순으로 이어서 */
 .pst-static .acc-time > span { display: block; }
+.pst-static .pst-where { font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--ink-2); }
+.pst-static[open] > summary { padding-bottom: 8px; }
+.pst-static > .acc-body { padding-top: 6px; padding-bottom: 26px; }
 .acc-body .pst-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; font-size: 16px; }
 .acc-body .pst-list li { display: contents; }
 .acc-body .pst-list b { font-weight: 700; }
@@ -1218,7 +1221,8 @@ a.mat-title:hover { color: var(--royal); text-decoration: underline; text-underl
   .acc-item > summary .acc-time, .acc-row.tbd .acc-time, .lt-static > .acc-row .acc-time { grid-column: auto; grid-row: 1; }
   .acc-head .no { grid-row: 1; font-size: 11.5px; gap: 6px; }
   .acc-chev { grid-column: 3; grid-row: 1; padding: 0; }
-  .acc-head .t, .acc-row.tbd .acc-head > b, .acc-item .who { grid-column: 1 / -1; }
+  .acc-head .t, .acc-row.tbd .acc-head > b, .acc-item .who, .pst-static .pst-where { grid-column: 1 / -1; }
+  .pst-static .pst-where { font-size: 15px; }
   .acc-head .t { margin-top: 2px; }
   .acc-row.tbd .acc-head > b { font-size: 15px; }
   .who { gap: 0 6px; }

@@ -790,16 +790,19 @@
                 .filter((p) => p.names.length)
                 .sort((a, b) => ko(a.names[0], b.names[0]));
               return `
-                <div class="acc-item lt-static pst-static" id="d${di + 1}-poster">
-                  <div class="acc-row">
+                <details class="acc-item pst-static" id="d${di + 1}-poster">
+                  <summary>
                     <span class="acc-time">${run.map((r) => `<span>${esc(r.time)}</span>`).join('')}</span>
-                    <span class="acc-head"><span class="no">Poster Session</span></span>
-                    <span></span>
-                  </div>
+                    <span class="acc-head">
+                      <span class="no">Poster Session</span>
+                      ${s.note ? `<span class="pst-where">${esc(s.note)}</span>` : ''}
+                    </span>
+                    <span class="acc-chev">${icon.down}</span>
+                  </summary>
                   <div class="acc-body">
                     <ul class="pst-list">${list.map((p) => `<li><b>${p.names.map(esc).join(' · ')}</b><span>${or(p.title)}</span></li>`).join('')}</ul>
                   </div>
-                </div>`;
+                </details>`;
             }
             if (s.talk) {
               const t = d.talks[s.talk - 1] || {};
