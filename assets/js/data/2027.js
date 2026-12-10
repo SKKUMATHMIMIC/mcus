@@ -312,9 +312,9 @@ MCUS.addYear({
         {
           ko: '이민혁', en: 'Minhyuk Lee',
           affil: 'Sungkyunkwan University', kind: 'invited',
-          title: 'Short Proofs of Triviality in the Andrews-Curtis Conjecture',
+          title: 'Attempts to Solve the Andrews-Curtis Conjecture',
           tags: ['algebra', 'applied'],
-          abstract: 'Even the trivial group, whose only element is the identity, can have a complicated presentation by generators and relations. The Andrews–Curtis conjecture asserts that every finite presentation of the trivial group with as many relations as generators can be reduced to one in which each generator is set equal to the identity. Each move inverts one defining word, multiplies relation by another, or conjugates relations by a word in the generators.\n\nWe studied how few moves suffice for two-generator presentations in the SAIR challenge. Several inputs shared the relation \\(yxy^{-1}=x^2\\), so repeated conjugation of \\(x\\) by \\(y\\) produced the powers \\(x^2,x^4,x^8,\\ldots\\). By connecting related inputs to a common intermediate presentation, we could reuse the rest of a proof.\n\nIn the stable variant, we introduced temporary generators to store and reuse these powers. We also used reinforcement learning with a cost per move to shorten known proofs and searched forward from the input and backward from the target to find shorter paths. We checked each resulting proof by replaying its moves.',
+          abstract: 'The Andrews-Curtis Conjecture asserts that every finite group presentation of the trivial group wtih as many relations as generators can be reduced to the trivial presentation by sequence of certain moves called AC moves. Each move inverts one relator, multiplies one relator by another, or conjugates a relator by a word in the generators.\n\nIn this talk, I will discuss some theorerical and computational partial results about the AC conjecture that we obtained during SAIR\'s ACC Challenge.\n\nThis talk is based on joint work with Jonggeun Kim, Seungwon Kim, Youngwook Lee, and Kyungmin Shin.',
         },
       ],
       lightning: [],
